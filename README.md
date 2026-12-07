@@ -104,7 +104,7 @@ Dessa forma, o teste verifica se o modelo atinge o limite estabelecido antes de 
 ### 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/guintermari/previsao-cancelamento-clientes
 ```
 
 Entre na pasta do projeto:
