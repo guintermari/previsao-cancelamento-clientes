@@ -120,7 +120,35 @@ def prever():
 
         entrada["TotalCharges"] = pd.to_numeric(
             entrada["TotalCharges"], errors="raise"
+            
         )
+
+        # Verificar se os campos numéricos possuem valores válidos
+        if entrada[["SeniorCitizen", "tenure", "MonthlyCharges", "TotalCharges"]].isna().any().any():
+            return jsonify({
+                "erro": "Os campos numericos nao podem ficar vazios."
+            }), 400
+
+        if entrada["SeniorCitizen"].iloc[0] not in [0, 1]:
+            return jsonify({
+                "erro": "SeniorCitizen deve ser 0 ou 1."
+            }), 400
+
+        if not 0 <= entrada["tenure"].iloc[0] <= 72:
+            return jsonify({
+                "erro": "Tenure deve estar entre 0 e 72 meses."
+            }), 400
+
+        if entrada["MonthlyCharges"].iloc[0] < 0:
+            return jsonify({
+                "erro": "MonthlyCharges nao pode ser negativo."
+            }), 400
+
+        if entrada["TotalCharges"].iloc[0] < 0:
+            return jsonify({
+                "erro": "TotalCharges nao pode ser negativo."
+            }), 400
+
 
         # Fazer a previsão
         resultado = modelo.predict(entrada)[0]
