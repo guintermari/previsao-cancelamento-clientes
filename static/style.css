@@ -1,0 +1,174 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f5fc;
+    color: #333;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(80, 50, 120, 0.08);
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+.subtitulo {
+    color: #8b68c7;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+h1 {
+    color: #49336b;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+header p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+h2 {
+    color: #49336b;
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #ded8e8;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #444;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #9470cc;
+    box-shadow: 0 0 0 2px rgba(148, 112, 204, 0.12);
+}
+
+button {
+    width: 100%;
+    margin-top: 30px;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    background-color: #7952b3;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #624092;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#resultado {
+    margin-top: 20px;
+    padding: 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#resultado.resultado-cancelamento {
+    padding: 20px;
+    background-color: #fff0f0;
+    color: #b33a3a;
+    border-left: 5px solid #d9534f;
+    text-align: left;
+}
+
+#resultado.resultado-sem-cancelamento {
+    padding: 20px;
+    background-color: #f0eafa;
+    color: #593a86;
+    border-left: 5px solid #7952b3;
+    text-align: left;
+}
+
+#resultado h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+#resultado p {
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+footer {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    color: #999;
+    text-align: center;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+}

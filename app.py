@@ -3,7 +3,7 @@ import joblib
 import pandas as pd
 import numpy as np
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 
 # Criar a aplicação Flask
 app = Flask(__name__)
@@ -65,9 +65,7 @@ valores_permitidos = {
 # Rota inicial para verificar se a API está funcionando
 @app.route("/", methods=["GET"])
 def inicio():
-    return jsonify({
-        "mensagem": "API de previsao de cancelamento de clientes funcionando!"
-    })
+    return render_template("index.html")
 
 
 # Rota para verificar a saude da API

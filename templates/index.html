@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Previsão de Cancelamento</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <span class="subtitulo">ANÁLISE DE CLIENTES</span>
+            <h1>Previsão de Cancelamento</h1>
+            <p>Preencha os dados abaixo para verificar a possibilidade de cancelamento do cliente.</p>
+        </header>
+
+        <form id="formulario">
+
+            <h2>Dados do cliente</h2>
+
+            <div class="campos">
+
+                <div class="campo">
+                    <label for="gender">Gênero</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Selecione</option>
+                        <option value="Female">Feminino</option>
+                        <option value="Male">Masculino</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="SeniorCitizen">É idoso?</label>
+                    <select id="SeniorCitizen" name="SeniorCitizen" required>
+                        <option value="">Selecione</option>
+                        <option value="0">Não</option>
+                        <option value="1">Sim</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="Partner">Possui companheiro(a)?</label>
+                    <select id="Partner" name="Partner" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="Dependents">Possui dependentes?</label>
+                    <select id="Dependents" name="Dependents" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="tenure">Tempo como cliente (meses)</label>
+                    <input type="number" id="tenure" name="tenure" min="0" max="72" required>
+                </div>
+
+                <div class="campo">
+                    <label for="PhoneService">Possui telefone?</label>
+                    <select id="PhoneService" name="PhoneService" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="MultipleLines">Múltiplas linhas?</label>
+                    <select id="MultipleLines" name="MultipleLines" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                        <option value="No phone service">Sem serviço telefônico</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="InternetService">Serviço de internet</label>
+                    <select id="InternetService" name="InternetService" required>
+                        <option value="">Selecione</option>
+                        <option value="DSL">DSL</option>
+                        <option value="Fiber optic">Fibra óptica</option>
+                        <option value="No">Não possui</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="OnlineSecurity">Segurança online</label>
+                    <select id="OnlineSecurity" name="OnlineSecurity" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                        <option value="No internet service">Sem internet</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="OnlineBackup">Backup online</label>
+                    <select id="OnlineBackup" name="OnlineBackup" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                        <option value="No internet service">Sem internet</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="DeviceProtection">Proteção de dispositivo</label>
+                    <select id="DeviceProtection" name="DeviceProtection" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                        <option value="No internet service">Sem internet</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="TechSupport">Suporte técnico</label>
+                    <select id="TechSupport" name="TechSupport" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                        <option value="No internet service">Sem internet</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="StreamingTV">Streaming de TV</label>
+                    <select id="StreamingTV" name="StreamingTV" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                        <option value="No internet service">Sem internet</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="StreamingMovies">Streaming de filmes</label>
+                    <select id="StreamingMovies" name="StreamingMovies" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                        <option value="No internet service">Sem internet</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="Contract">Tipo de contrato</label>
+                    <select id="Contract" name="Contract" required>
+                        <option value="">Selecione</option>
+                        <option value="Month-to-month">Mensal</option>
+                        <option value="One year">Anual</option>
+                        <option value="Two year">Dois anos</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="PaperlessBilling">Fatura digital?</label>
+                    <select id="PaperlessBilling" name="PaperlessBilling" required>
+                        <option value="">Selecione</option>
+                        <option value="Yes">Sim</option>
+                        <option value="No">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="PaymentMethod">Forma de pagamento</label>
+                    <select id="PaymentMethod" name="PaymentMethod" required>
+                        <option value="">Selecione</option>
+                        <option value="Electronic check">Cheque eletrônico</option>
+                        <option value="Mailed check">Cheque enviado</option>
+                        <option value="Bank transfer (automatic)">Transferência bancária</option>
+                        <option value="Credit card (automatic)">Cartão de crédito</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="MonthlyCharges">Valor mensal (R$)</label>
+                    <input type="number" id="MonthlyCharges" name="MonthlyCharges" min="0" step="0.01" required>
+                </div>
+
+                <div class="campo">
+                    <label for="TotalCharges">Valor total pago (R$)</label>
+                    <input type="number" id="TotalCharges" name="TotalCharges" min="0" step="0.01" required>
+                </div>
+
+            </div>
+
+            <button type="submit" id="botao">Prever cancelamento</button>
+
+        </form>
+
+        <div id="resultado" aria-live="polite"></div>
+
+        <footer>
+            Projeto de previsão de cancelamento de clientes
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
