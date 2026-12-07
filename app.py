@@ -1,6 +1,7 @@
 
 import joblib
 import pandas as pd
+import numpy as np
 
 from flask import Flask, request, jsonify
 
@@ -74,7 +75,7 @@ def inicio():
 def prever():
 
     # Receber os dados enviados pelo usuário
-    dados = request.get_json()
+    dados = request.get_json(silent=True)
 
     if not isinstance(dados, dict):
         return jsonify({"erro": "Envie os dados em formato JSON."}), 400
@@ -127,6 +128,14 @@ def prever():
         if entrada[["SeniorCitizen", "tenure", "MonthlyCharges", "TotalCharges"]].isna().any().any():
             return jsonify({
                 "erro": "Os campos numericos nao podem ficar vazios."
+            }), 400
+
+        # Verificar se os campos numéricos possuem valores finitos
+        if not np.isfinite(
+            entrada[["SeniorCitizen", "tenure", "MonthlyCharges", "TotalCharges"]]
+        ).all().all():
+            return jsonify({
+                "erro": "Os campos numericos devem conter valores finitos."
             }), 400
 
         if entrada["SeniorCitizen"].iloc[0] not in [0, 1]:
