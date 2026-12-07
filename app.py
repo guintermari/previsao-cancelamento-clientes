@@ -35,6 +35,32 @@ colunas = [
 ]
 
 
+# Valores permitidos para cada campo categórico
+valores_permitidos = {
+    "gender": ["Female", "Male"],
+    "Partner": ["Yes", "No"],
+    "Dependents": ["Yes", "No"],
+    "PhoneService": ["Yes", "No"],
+    "MultipleLines": ["Yes", "No", "No phone service"],
+    "InternetService": ["DSL", "Fiber optic", "No"],
+    "OnlineSecurity": ["Yes", "No", "No internet service"],
+    "OnlineBackup": ["Yes", "No", "No internet service"],
+    "DeviceProtection": ["Yes", "No", "No internet service"],
+    "TechSupport": ["Yes", "No", "No internet service"],
+    "StreamingTV": ["Yes", "No", "No internet service"],
+    "StreamingMovies": ["Yes", "No", "No internet service"],
+    "Contract": ["Month-to-month", "One year", "Two year"],
+    "PaperlessBilling": ["Yes", "No"],
+    "PaymentMethod": [
+        "Electronic check",
+        "Mailed check",
+        "Bank transfer (automatic)",
+        "Credit card (automatic)"
+    ]
+}
+
+
+
 # Rota inicial para verificar se a API está funcionando
 @app.route("/", methods=["GET"])
 def inicio():
@@ -63,6 +89,14 @@ def prever():
             "erro": "Existem campos obrigatorios nao informados.",
             "campos_faltantes": campos_faltantes
         }), 400
+
+    # Verificar se os valores categóricos são permitidos
+    for campo, valores in valores_permitidos.items():
+        if dados[campo] not in valores:
+            return jsonify({
+                "erro": f"Valor inválido para o campo {campo}.",
+                "valores_permitidos": valores
+            }), 400
 
     try:
         # Organizar os dados em uma tabela
