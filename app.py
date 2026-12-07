@@ -70,6 +70,15 @@ def inicio():
     })
 
 
+# Rota para verificar a saude da API
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({
+        "status": "ok",
+        "mensagem": "API funcionando corretamente!"
+    }), 200
+
+
 # Rota para realizar previsões
 @app.route("/prever", methods=["POST"])
 def prever():
